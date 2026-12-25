@@ -95,6 +95,53 @@ Settings live in `.prebit-check.json`; see [Sign-in, CI and AI agents](https://a
 | `prebit theme publish <id> [--force]` | Makes a draft the live theme (admin role). Same checks as the dashboard; the old live theme is saved as a draft. |
 | `prebit theme assets delete <name> [--force]` | Deletes an uploaded asset from the store (admin role). Push never deletes assets. |
 
+## Sell a theme
+
+`prebit theme sell` lists the theme this folder tracks in the Theme marketplace, with your ordinary store login (owner or admin). It fills in the same listing as **Theme marketplace → Selling** in the dashboard. Needs CLI 0.5.0 or newer.
+
+| Command | What it does |
+| --- | --- |
+| `prebit theme sell` | First run: writes listing.json, the listing's form. After you fill it in: saves it as a draft, uploads the pictures that changed, adds the outside sites your theme connects to for you to explain, and says what is still missing. |
+| `prebit theme sell --submit` | Sends the theme for review once the listing is complete. Asks you to confirm the theme is yours to share. Refuses while you have edits that aren't pushed, because the store's copy is what gets reviewed. |
+| `prebit theme sell --submit --confirm-rights` | The same without a terminal to ask in. An AI agent may only add this after you said yes. |
+| `prebit theme sell --status` | Where the listing stands, and the reviewer's notes. |
+
+```json
+{
+  "name": "Aster",
+  "description": "80 to 2000 characters: who it is for and what it does.",
+  "category": "fashion",
+  "tags": ["Minimal", "Large pictures"],
+  "highlights": ["Mega menu with pictures"],
+  "demoUrl": "",
+  "supportEmail": "",
+  "screenshots": ["listing/home.png", "listing/product.png"],
+  "phoneScreenshot": "listing/phone.png",
+  "version": "1.0.0",
+  "changelog": "",
+  "reviewerNote": "",
+  "connections": [
+    {
+      "domain": "fonts.googleapis.com",
+      "category": "fonts",
+      "purpose": "Loads the typeface used in headings",
+      "dataSent": ["device"]
+    }
+  ]
+}
+```
+
+| Field | What goes in it |
+| --- | --- |
+| `category` | fashion, electronics, food-beverage, beauty, art-photography, general, other |
+| `tags, highlights` | Up to 8 tags of 24 characters, and up to 6 highlights of 90 characters. |
+| `screenshots` | 1 to 6 PNG, JPG or WebP files, 1440 × 1080, the cover first. Pictures added in the dashboard are kept, after these. |
+| `changelog` | What changed. Needed from the second version on. |
+| `connections[].category` | analytics, reviews, chat, payments, fonts, libraries, media, social, other |
+| `connections[].dataSent` | nothing, page_views, device, cart_orders, customer |
+
+> **Note:** A text you leave empty is not sent, so it never clears what you typed in the dashboard. The price and your payout details are set in the dashboard only.
+
 ## Help and docs
 
 | Command | What it does |
@@ -111,4 +158,4 @@ prebit docs sections        # one page, as Markdown, to your terminal
 
 ## Other commands
 
-The CLI also has commands for building apps for the App Platform: `prebit create`, `login`, `dev`, `build`, `publish`, `validate`, `logout`, `whoami`, `webhook listen`, and `theme submit --theme <slug>` to submit a theme to the Theme Store. They use a separate developer login (`prebit login`); signing in or out of a store never touches it.
+The CLI also has commands for building apps for the App Platform: `prebit create`, `login`, `dev`, `build`, `publish`, `validate`, `logout`, `whoami`, `webhook listen`, and `theme submit --theme <slug>`, which submits a theme for a developer organisation. They use a separate developer login (`prebit login`); signing in or out of a store never touches it.
