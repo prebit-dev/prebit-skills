@@ -28,7 +28,7 @@ Use the highest layer that can do what's asked. Each lower layer is more powerfu
 
 | Layer | What it controls | How it's changed |
 |---|---|---|
-| **Design settings** (`theme/settings.schema.json` + `settings.json`) | Store-wide tokens: primary/secondary colour, corner radius, container width, button style, display font. Emitted as CSS variables (`--primary-color`, `--radius`, `--container-width`…). | Visual builder's Theme settings, or `edit_theme_design_settings` |
+| **Design settings** (`theme/settings.schema.json` + `settings.json`) | Store-wide design values: the main and second colour, corner radius, container width, button style, display font. Emitted as CSS variables (`--primary-color`, `--radius`, `--container-width`…). | Visual builder's Theme settings, or `edit_theme_design_settings` |
 | **Colour schemes** | Named sets of colours (background, text, button…) a section can be switched to — the way one section is dark and the next light. | A section's `color_scheme` setting |
 | **Section settings** | A section's own text, images, links, layout options. Declared in the section's `<schema>`. | The section's settings panel, or `edit_theme_page` |
 | **Theme CSS** (`theme/theme.css`) | Global styles that apply to every page. | Code |

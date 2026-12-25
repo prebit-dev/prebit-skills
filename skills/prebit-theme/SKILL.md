@@ -1,6 +1,6 @@
 ---
 name: prebit-theme
-description: Build and edit Prebit store themes. Use when the user wants to change a Prebit store's design, write or fix a section, theme block, snippet or page, work with .bit files, use the prebit CLI (prebit theme pull, check, push, dev), or list a theme for sale in Prebit's Theme marketplace (prebit theme sell). Covers the theme folder, the .bit format, settings, the storefront SDK, and how to work on a draft so shoppers never see unfinished work.
+description: Build and edit Prebit store themes. Use when the user wants to change a Prebit store's design, write or fix a section, theme block, snippet or page, work with .bit files, use the prebit CLI (prebit theme pull, check, push, dev), move an existing theme over from HTML and CSS, Shopify Liquid or React, or list a theme in Prebit's Theme marketplace (prebit theme sell). Covers the theme folder, the .bit format, settings, the storefront SDK, and how to work on a draft so shoppers never see unfinished work.
 license: MIT
 compatibility: Needs Node.js 20 or newer and the Prebit CLI (npm install -g @prebit/cli). Pushing needs a Prebit store the user can sign in to.
 ---
@@ -96,6 +96,18 @@ To put it on a page, add an entry to that page's file, for example `templates/ho
 ```
 
 `__sectionKey` is the section's file name without `.bit`, and `id` must be new on that page. To hide a section for now, set `"enabled": false` instead of removing it.
+
+## Move an existing theme over
+
+The user's old theme can be in HTML and CSS, Shopify Liquid, React or anything else. Read https://docs.prebit.in/docs/convert-a-theme before you start: it maps each file and tag to its match here.
+
+1. **Ask whose theme it is.** Code from Shopify's free themes (Dawn, Horizon and others) may only be used with Shopify, and a bought theme usually can't be published again. If the user doesn't have the right, stop, and offer to build a new design of their own instead.
+2. Keep the old theme in a folder called `original` inside the theme folder. The CLI ignores it. Never change it.
+3. Give the user a short plan first: which file becomes which section, and what has no match here.
+4. Work in this order, one step at a time: colours and fonts, header and footer, home, product, collection, cart, search, the rest. Check, push and show the preview after each.
+5. Every text, picture, link and colour a shop would change becomes a setting. Products and prices always come from the store.
+6. CSS and JavaScript go in `theme/theme.css`, `theme/theme.js`, a section, or a `.css` or `.js` file in `snippets/`. Never in `assets/`: a theme that uses code files from there can't be listed.
+7. At the end, delete the sections that came with the starting theme and aren't used, search for leftover `{%`, and run the check again.
 
 ## Sell a theme
 

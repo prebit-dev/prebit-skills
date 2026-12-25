@@ -12,7 +12,7 @@ Run it in your project folder. Add `-g` to install it for every project on this 
 
 | Skill | What it helps with |
 |---|---|
-| [prebit-theme](skills/prebit-theme/SKILL.md) | Building and editing a store's theme: sections, blocks, pages, settings, the `prebit` command, and listing a theme for sale |
+| [prebit-theme](skills/prebit-theme/SKILL.md) | Building and editing a store's theme: sections, blocks, pages, settings, moving a theme over from HTML, Shopify Liquid or React, the `prebit` command, and listing a theme |
 | [prebit-developer](skills/prebit-developer/SKILL.md) | Connecting a store to other software, building apps that merchants install, and custom storefronts in Next.js |
 
 For a theme, sign in once and ask for what you want:
@@ -27,6 +27,8 @@ prebit theme login
 For your own software, a token from Settings → API access is enough:
 
 > Every night, set the stock in my store from this spreadsheet.
+
+Want to publish a theme you made? Follow [Publish your theme](https://docs.prebit.in/docs/publish-a-theme).
 
 Using the ChatGPT or Claude app instead of a coding tool? Connect your store from the Prebit dashboard. No install is needed.
 
