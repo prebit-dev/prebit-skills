@@ -8,13 +8,14 @@ Skills that teach AI coding tools (Claude Code, Cursor, Codex and others) how to
 npx skills add prebit-dev/prebit-skills
 ```
 
-Run it in your project folder. Add `-g` to install it for every project on this computer.
+Run it in your project folder. Add `-g` to install it for every project on this computer, or `--skill prebit-developer` to install only one of the two.
 
 | Skill | What it helps with |
 |---|---|
 | [prebit-theme](skills/prebit-theme/SKILL.md) | Building and editing a store's theme: sections, blocks, pages, settings, and the `prebit` command |
+| [prebit-developer](skills/prebit-developer/SKILL.md) | Connecting a store to other software, building apps that merchants install, and custom storefronts in Next.js |
 
-Then sign in once and ask for what you want:
+For a theme, sign in once and ask for what you want:
 
 ```bash
 npm install -g @prebit/cli
@@ -22,6 +23,10 @@ prebit theme login
 ```
 
 > Add a section to my home page that shows four products from a collection. Work on a draft.
+
+For your own software, a token from Settings → API access is enough:
+
+> Every night, set the stock in my store from this spreadsheet.
 
 Using the ChatGPT or Claude app instead of a coding tool? Connect your store from the Prebit dashboard. No install is needed.
 
