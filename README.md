@@ -12,7 +12,7 @@ Run it in your project folder. Add `-g` to install it for every project on this 
 
 | Skill | What it helps with |
 |---|---|
-| [prebit-theme](skills/prebit-theme/SKILL.md) | Building and editing a store's theme: sections, blocks, pages, settings, and the `prebit` command |
+| [prebit-theme](skills/prebit-theme/SKILL.md) | Building and editing a store's theme: sections, blocks, pages, settings, the `prebit` command, and listing a theme for sale |
 | [prebit-developer](skills/prebit-developer/SKILL.md) | Connecting a store to other software, building apps that merchants install, and custom storefronts in Next.js |
 
 For a theme, sign in once and ask for what you want:

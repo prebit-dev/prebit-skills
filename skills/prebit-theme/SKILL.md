@@ -1,6 +1,6 @@
 ---
 name: prebit-theme
-description: Build and edit Prebit store themes. Use when the user wants to change a Prebit store's design, write or fix a section, theme block, snippet or page, work with .bit files, or use the prebit CLI (prebit theme pull, check, push, dev). Covers the theme folder, the .bit format, settings, the storefront SDK, and how to work on a draft so shoppers never see unfinished work.
+description: Build and edit Prebit store themes. Use when the user wants to change a Prebit store's design, write or fix a section, theme block, snippet or page, work with .bit files, use the prebit CLI (prebit theme pull, check, push, dev), or list a theme for sale in Prebit's Theme marketplace (prebit theme sell). Covers the theme folder, the .bit format, settings, the storefront SDK, and how to work on a draft so shoppers never see unfinished work.
 license: MIT
 compatibility: Needs Node.js 20 or newer and the Prebit CLI (npm install -g @prebit/cli). Pushing needs a Prebit store the user can sign in to.
 ---
@@ -30,6 +30,7 @@ Publishing (`prebit theme publish <id>`) makes the draft live. Only do it when t
 - Never run `prebit theme login`, and never ask for, read or print a token. If a command says the login is missing, expired or read-only, stop and ask the user to run `prebit theme login` themselves.
 - Never add `--allow-live`, publish, or delete a theme or an asset unless the user asked for exactly that.
 - Never edit `.prebit/` or `assets/manifest.json`. The CLI owns them.
+- Never add `--submit` or `--confirm-rights` to `prebit theme sell` until the user has seen the listing, said the theme is theirs to share, and asked you to send it.
 - Never invent reviews, prices, stock, delivery times, awards or countdowns. Use a clear placeholder such as `[X days]` and say it needs filling in.
 
 ## The folder
@@ -95,6 +96,20 @@ To put it on a page, add an entry to that page's file, for example `templates/ho
 ```
 
 `__sectionKey` is the section's file name without `.bit`, and `id` must be new on that page. To hide a section for now, set `"enabled": false` instead of removing it.
+
+## Sell a theme
+
+`prebit theme sell` lists the theme this folder tracks in Prebit's Theme marketplace. You fill in the listing, the user checks it and decides whether it is sent. It needs CLI 0.5.0 or newer (`npm install -g @prebit/cli@latest`) and a login as the store's owner or an admin.
+
+1. `prebit theme check`, fix every error, then `prebit theme push`. The store's copy is what gets reviewed.
+2. `prebit theme sell` writes `listing.json`, the listing's form, and prints what each field takes.
+3. Read the theme's files and open its preview (`prebit theme open --print`) before you describe it. Write only what is true of this theme.
+4. Take 1 to 6 pictures of the preview at 1440 x 1080, the home page first, and one at 390 x 844 for the phone. Hide Prebit's preview bar first ("Hide bar" in its menu). Save them in the folder and name them in `listing.json`. If you can't open a browser, ask the user for them.
+5. `prebit theme sell` again saves a draft and says what is missing. Sites the theme connects to appear under `connections`: explain each one from what the code does. Repeat until it says Ready.
+6. Show the user the link it prints and what you wrote. Ask whether the theme is theirs to share, with everything in it, and whether to send it.
+7. Only after a yes to both: `prebit theme sell --submit --confirm-rights`. `prebit theme sell --status` shows the reviewer's answer.
+
+The price and payout details are set by the user in the dashboard (Theme marketplace → Selling).
 
 ## What usually goes wrong
 
