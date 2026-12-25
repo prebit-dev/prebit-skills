@@ -11,7 +11,7 @@ Prebit is an online store platform. There are three different things to build, w
 
 | The user wants to | Build | Package | Key |
 |---|---|---|---|
-| Connect **one store** to their own system: stock, orders, reports, shipping | A script or service using the **Store API** | `@prebit/sdk` (`Prebit`), or plain HTTP in any language | A token from the store's Settings → API access |
+| Connect **one store** to their own system: stock, orders, reports, shipping | A script or service using the **Store API** | `@prebit/sdk` (`Prebit`) for Node, `prebit` for Python, `prebit/prebit-php` for PHP, or plain HTTP | A token from the store's Settings → API access |
 | Offer something **many merchants install** | An **app** | `@prebit/sdk` (`PrebitPartnerClient`, OAuth helpers), started with `npx create-prebit-app` | Client ID and secret, then one access token per store |
 | Replace the shop website with **their own Next.js site** | A **Boron storefront** | `@prebit/boron`, started with `npx create-boron-app` | None. Only the store's public id |
 | Change how the existing shop **looks** | A theme, not covered here | The `prebit-theme` skill | |
@@ -47,7 +47,9 @@ const { data } = await prebit.inventory.update([{ sku: "TEE-M", stock: 12 }]);
 for (const item of data) if (!item.ok) console.error(item.sku, item.error);
 ```
 
-The merchant makes the token themselves in **Settings → API access**. Tell them exactly which permissions to tick, and no more. In another language, call `https://admin.prebit.in/api/platform/v1` with `Authorization: Bearer <token>`. The OpenAPI file is at `/api/platform/v1/openapi.json` there.
+The merchant makes the token themselves in **Settings → API access**. Tell them exactly which permissions to tick, and no more.
+
+Python (`pip install prebit`) and PHP (`composer require prebit/prebit-php`) have the same client with the same methods, in each language's own style: [references/store-api.md](references/store-api.md) has examples. In any other language, call `https://admin.prebit.in/api/platform/v1` with `Authorization: Bearer <token>`. The OpenAPI file is at `/api/platform/v1/openapi.json` there.
 
 To hear about new orders, use a webhook instead of asking every minute: [references/store-api.md](references/store-api.md).
 

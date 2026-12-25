@@ -26,6 +26,10 @@ const { store } = await client.getStore();
 await client.createProduct({ name: "Coffee Mug", price: 499 }, crypto.randomUUID());
 ```
 
+For one store's software in another language there are `prebit` for Python (3.10 or
+later) and `prebit/prebit-php` for PHP (8.1 or later). See the
+[Store API guide](https://docs.prebit.in/docs/store-api).
+
 ## `PrebitPartnerClient`
 
 | Method | Endpoint |
